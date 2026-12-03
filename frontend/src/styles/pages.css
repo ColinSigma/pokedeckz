@@ -2459,34 +2459,25 @@ body {
   justify-content: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
   color: var(--text-secondary);
   margin-bottom: 16px;
 }
 
-.studio-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-red);
-  display: inline-block;
-}
-
 .studio-hero-title {
   font-family: var(--font-home);
-  font-size: clamp(2rem, 4.6vw, 3.6rem);
-  font-weight: 800;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.025em;
   color: var(--text-primary);
-  margin: 0 0 18px;
+  margin: 0 0 16px;
 }
 
 .studio-hero-serif {
   font-family: var(--font-home);
-  font-weight: 700;
+  font-weight: 500;
   color: var(--theme-accent);
 }
 
@@ -2496,7 +2487,7 @@ body {
   color: var(--text-secondary);
   line-height: 1.55;
   max-width: 540px;
-  margin: 0 auto 28px;
+  margin: 0 auto 24px;
 }
 
 .studio-hero-actions {
@@ -2506,38 +2497,29 @@ body {
   gap: 12px;
 }
 
-/* ─── Solid Editorial Pill Buttons (No Gradients) ───────────────────────── */
+/* ─── Crisp Archival Action Buttons ─────────────────────────────────────── */
 .studio-pill-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 12px 22px;
-  border-radius: 9999px;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-family: var(--font-family);
+  font-size: 0.875rem;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out), opacity 160ms var(--ease-out);
   border: 1px solid transparent;
   white-space: nowrap;
 }
 .studio-pill-btn.small {
-  padding: 8px 16px;
-  font-size: 0.7rem;
+  padding: 6px 12px;
+  font-size: 0.8rem;
 }
-.studio-pill-btn:hover {
-  transform: translateY(-2px);
-}
-.studio-pill-btn .pill-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-  display: inline-block;
+.studio-pill-btn:active {
+  transform: scale(0.98);
 }
 
 .studio-pill-btn.solid {
@@ -2576,16 +2558,15 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 10px 18px;
+  gap: 12px 20px;
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
   padding: 12px 16px;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
   background-color: var(--bg-overlay);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
   color: var(--text-secondary);
 }
 .marquee-sep {
@@ -2616,9 +2597,8 @@ body {
 
 .studio-mono-eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.01em;
   color: var(--text-muted);
 }
 
@@ -2632,10 +2612,10 @@ body {
 
 .studio-h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
-  font-weight: 800;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 600;
   letter-spacing: -0.02em;
-  line-height: 1.08;
+  line-height: 1.12;
   color: var(--text-primary);
   margin: 0;
 }

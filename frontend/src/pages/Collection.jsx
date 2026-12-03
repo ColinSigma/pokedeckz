@@ -389,7 +389,7 @@ export default function Collection() {
                   {imgSrc ? (
                     <img src={imgSrc} alt={card?.name || 'Card'} />
                   ) : (
-                    <div className="coll-item-placeholder">🃏</div>
+                    <div className="coll-item-placeholder"><Layers size={28} strokeWidth={1.5} /></div>
                   )}
                   <div className="coll-image-shine" />
                 </div>
@@ -676,20 +676,18 @@ export default function Collection() {
         .collection-card {
           position: relative;
           min-width: 0;
-          background: rgba(26, 29, 41, 0.78);
-          backdrop-filter: blur(14px);
-          border: 1px solid rgba(0, 230, 118, 0.14);
-          border-radius: 18px;
+          background: rgba(22, 22, 26, 0.88);
+          backdrop-filter: blur(12px);
+          border: 1px solid var(--hairline);
+          border-radius: 14px;
           overflow: hidden;
           display: flex;
           flex-direction: column;
-          box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
-          transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+          box-shadow: var(--shadow-sm);
+          transition: border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
         }
         .collection-card:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 230, 118, 0.3);
-          border-color: rgba(0, 230, 118, 0.35);
+          border-color: var(--hairline-strong);
         }
         .coll-card-qty-badge {
           position: absolute;
@@ -811,9 +809,9 @@ export default function Collection() {
           opacity: 0.7;
         }
         .coll-item-rarity {
-          color: rgba(0, 230, 118, 0.75);
-          font-style: italic;
-          font-size: 0.68rem;
+          color: var(--text-secondary);
+          font-size: 0.7rem;
+          font-weight: 500;
           white-space: nowrap;
         }
 
@@ -951,21 +949,19 @@ export default function Collection() {
         }
         .coll-view-btn {
           padding: 6px 12px;
-          font-size: 0.74rem;
-          font-weight: 700;
-          letter-spacing: 0.03em;
-          border-radius: 10px;
-          background: linear-gradient(135deg, rgba(0, 230, 118, 0.16) 0%, rgba(0, 191, 165, 0.12) 100%);
-          color: var(--color-grass-green, #00E676);
-          border: 1px solid rgba(0, 230, 118, 0.28);
+          font-size: 0.75rem;
+          font-weight: 500;
+          border-radius: 8px;
+          background: var(--bg-surface-elevated);
+          color: var(--text-primary);
+          border: 1px solid var(--hairline-strong);
           cursor: pointer;
-          transition: all 0.2s ease;
+          transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
           white-space: nowrap;
         }
         .coll-view-btn:hover {
-          background: linear-gradient(135deg, rgba(0, 230, 118, 0.3) 0%, rgba(0, 191, 165, 0.22) 100%);
-          border-color: rgba(0, 230, 118, 0.5);
-          transform: translateY(-1px);
+          background: var(--color-surface-hover);
+          border-color: var(--text-muted);
         }
 
         /* Mobile Card Readjustment (placed after base styles so overrides apply) */

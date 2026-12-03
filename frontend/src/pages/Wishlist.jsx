@@ -7,7 +7,7 @@ import Toast from '../components/Toast';
 import HeroBackdropPokemon from '../components/HeroBackdropPokemon';
 import EmptyState from '../components/EmptyState';
 import LoadingSkeleton from '../components/LoadingSkeleton';
-import { Star } from 'lucide-react';
+import { Star, Layers, Plus, X } from 'lucide-react';
 import '../styles/pages.css';
 
 export default function Wishlist() {
@@ -117,7 +117,9 @@ export default function Wishlist() {
             return (
               <div key={item.id} className="wishlist-card">
                 {/* Star badge */}
-                <div className="wish-star-badge">⭐</div>
+                <div className="wish-star-badge" aria-hidden="true">
+                  <Star size={14} strokeWidth={1.5} />
+                </div>
 
                 {/* Card image */}
                 <div
@@ -127,7 +129,7 @@ export default function Wishlist() {
                   {imgSrc ? (
                     <img src={imgSrc} alt={card?.name || 'Card'} />
                   ) : (
-                    <div className="wish-item-placeholder">🃏</div>
+                    <div className="wish-item-placeholder"><Layers size={28} strokeWidth={1.5} /></div>
                   )}
                   <div className="wish-image-shine" />
                 </div>
@@ -163,15 +165,15 @@ export default function Wishlist() {
                     onClick={() => handleMoveToCollection(item)}
                     title="Move to Collection"
                   >
-                    <span className="wish-btn-icon">＋</span>
-                    Add to Collection
+                    <Plus size={14} strokeWidth={1.5} />
+                    <span>Add to collection</span>
                   </button>
                   <button
                     className="wish-btn-remove"
                     onClick={() => handleRemove(item)}
                     title="Remove from Wishlist"
                   >
-                    ✕
+                    <X size={14} strokeWidth={1.5} />
                   </button>
                 </div>
               </div>
@@ -226,18 +228,16 @@ export default function Wishlist() {
         .wishlist-card {
           position: relative;
           min-width: 0;
-          background: rgba(30, 34, 48, 0.75);
+          background: rgba(22, 22, 26, 0.88);
           backdrop-filter: blur(12px);
-          border: 1px solid rgba(255, 203, 5, 0.12);
-          border-radius: 16px;
+          border: 1px solid var(--hairline);
+          border-radius: 14px;
           overflow: hidden;
-          transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-          box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+          transition: border-color 160ms var(--ease-out);
+          box-shadow: var(--shadow-sm);
         }
         .wishlist-card:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 12px 36px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,203,5,0.25);
-          border-color: rgba(255, 203, 5, 0.3);
+          border-color: var(--hairline-strong);
         }
         .wish-star-badge {
           position: absolute;
@@ -321,16 +321,15 @@ export default function Wishlist() {
           flex-shrink: 0;
         }
         .wish-item-rarity {
-          font-size: 0.68rem;
-          color: rgba(255, 203, 5, 0.6);
-          font-style: italic;
+          font-size: 0.7rem;
+          font-weight: 500;
+          color: var(--text-secondary);
           margin-top: 3px;
-          letter-spacing: 0.03em;
         }
         .wishlist-actions {
           display: flex;
           gap: 8px;
-          padding: 0 12px 14px;
+          padding: 0 12px 12px;
           align-items: center;
         }
         .wish-btn-collect {
@@ -338,27 +337,22 @@ export default function Wishlist() {
           display: flex;
           align-items: center;
           justify-content: center;
-          gap: 5px;
+          gap: 6px;
           padding: 8px 10px;
-          font-size: 0.72rem;
-          font-weight: 700;
-          letter-spacing: 0.04em;
-          text-transform: uppercase;
-          border-radius: 10px;
-          background: linear-gradient(135deg, rgba(255,203,5,0.18) 0%, rgba(255,160,0,0.12) 100%);
-          color: var(--color-electric-yellow);
-          border: 1px solid rgba(255, 203, 5, 0.25);
+          font-size: 0.75rem;
+          font-weight: 500;
+          border-radius: 8px;
+          background: var(--pill-solid-bg);
+          color: var(--pill-solid-text);
+          border: 1px solid var(--hairline);
           cursor: pointer;
-          transition: all 0.2s ease;
+          transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
         }
         .wish-btn-collect:hover {
-          background: linear-gradient(135deg, rgba(255,203,5,0.35) 0%, rgba(255,160,0,0.28) 100%);
-          border-color: rgba(255, 203, 5, 0.6);
-          transform: translateY(-1px);
-          box-shadow: 0 4px 14px rgba(255,203,5,0.2);
+          opacity: 0.9;
         }
         .wish-btn-collect:active {
-          transform: translateY(0);
+          transform: scale(0.98);
         }
         .wish-btn-icon {
           font-size: 1rem;

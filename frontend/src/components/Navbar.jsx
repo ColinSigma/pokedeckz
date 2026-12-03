@@ -218,11 +218,11 @@ export default function Navbar() {
       {/* Trainer Search Bar */}
       <div className="navbar-trainer-search" ref={searchContainerRef}>
         <div className="trainer-search-input-wrap">
-          <Search size={15} className="trainer-search-icon" />
+          <Search size={16} strokeWidth={1.5} className="trainer-search-icon" />
           <input
             type="text"
             className="trainer-search-input"
-            placeholder="Search trainer (e.g. mee)..."
+            placeholder="Search trainers"
             value={searchQuery}
             onChange={(e) => {
               setSearchQuery(e.target.value);
@@ -309,7 +309,7 @@ export default function Navbar() {
           aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
           title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Theme`}
         >
-          {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+          {theme === 'dark' ? <Sun size={16} strokeWidth={1.5} /> : <Moon size={16} strokeWidth={1.5} />}
         </button>
 
         {user ? (
@@ -321,7 +321,7 @@ export default function Navbar() {
             {avatar ? (
               <img src={avatar} alt="Profile" className="avatar-img" />
             ) : (
-              <User size={20} />
+              <User size={16} strokeWidth={1.5} />
             )}
           </button>
         ) : (
@@ -400,9 +400,9 @@ export default function Navbar() {
           align-items: center;
           background: var(--bg-surface);
           border: 1px solid var(--hairline);
-          border-radius: var(--radius-full, 9999px);
+          border-radius: 8px;
           padding: 6px 12px 6px 32px;
-          transition: all 0.2s ease;
+          transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
         }
         .trainer-search-input-wrap:focus-within {
           border-color: var(--hairline-strong);

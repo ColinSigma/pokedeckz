@@ -316,15 +316,15 @@ export default function Catalog() {
       {/* Header */}
       <div className="catalog-header">
         <div>
-          <h1 className="catalog-title">Authentic Pokémon TCG Catalog</h1>
+          <h1 className="catalog-title">Card Catalog</h1>
           <p className="catalog-subtitle">
-            Explore genuine trading cards with official TCGdex artwork and stats
+            Browse official TCGdex sets, artwork, and stats
           </p>
         </div>
         {pagination && (
           <div className="catalog-count-pill">
-            <Sparkles size={14} className="count-pill-icon" />
-            <span>{pagination.totalItems ? `${pagination.totalItems.toLocaleString()} Cards Available` : 'Browsing Database'}</span>
+            <Layers size={16} strokeWidth={1.5} className="count-pill-icon" />
+            <span>{pagination.totalItems ? `${pagination.totalItems.toLocaleString()} cards` : 'Browsing database'}</span>
           </div>
         )}
       </div>
@@ -334,7 +334,7 @@ export default function Catalog() {
         <SearchBar
           value={search}
           onSearch={handleSearch}
-          placeholder="Search by Pokémon name (e.g. Pikachu, Charizard, Mewtwo)..."
+          placeholder="Search cards"
         />
       </div>
 

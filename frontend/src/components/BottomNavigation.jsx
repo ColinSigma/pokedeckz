@@ -41,7 +41,7 @@ export default function BottomNavigation() {
             } : undefined}
           >
             {isActive && <span className="bottom-nav-beam" />}
-            <Icon size={21} className="bottom-nav-icon" />
+            <Icon size={16} strokeWidth={1.5} className="bottom-nav-icon" />
             <span className="bottom-nav-label">{label}</span>
           </Link>
         );

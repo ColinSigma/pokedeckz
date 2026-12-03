@@ -1,39 +1,39 @@
 :root {
-  /* ─── Dark Theme (Deep Obsidian & Twilight Violet) ────────────────── */
-  --bg-canvas: #0A0914;
-  --bg-surface: #141224;
-  --bg-surface-elevated: #1D1A33;
-  --bg-overlay: rgba(10, 9, 20, 0.8);
-  --bg-navbar: rgba(12, 10, 24, 0.88);
-  --text-primary: #F5F3FF;
-  --text-secondary: #A9A4C4;
-  --text-muted: #787296;
-  --hairline: rgba(167, 139, 250, 0.16);
-  --hairline-strong: rgba(167, 139, 250, 0.34);
-  --theme-accent: #9F7AEA;
-  --theme-accent-soft: rgba(159, 122, 234, 0.14);
-  --pill-solid-bg: #F5F3FF;
-  --pill-solid-text: #0A0914;
+  /* ─── Dark Theme (Archival Graphite Ramp) ─────────────────────────── */
+  --bg-canvas: #0E0E11;
+  --bg-surface: #16161A;
+  --bg-surface-elevated: #1F1F24;
+  --bg-overlay: rgba(14, 14, 17, 0.84);
+  --bg-navbar: rgba(14, 14, 17, 0.9);
+  --text-primary: #EDEDEF;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --hairline: rgba(237, 237, 239, 0.08);
+  --hairline-strong: rgba(237, 237, 239, 0.16);
+  --theme-accent: #EF4444;
+  --theme-accent-soft: rgba(239, 68, 68, 0.12);
+  --pill-solid-bg: #EDEDEF;
+  --pill-solid-text: #0E0E11;
 
   /* ─── Compatibility Tokens ───────────────────────────────────────── */
   --color-primary-black: var(--bg-canvas);
   --color-secondary-black: var(--bg-surface);
   --color-dark-surface: var(--bg-surface-elevated);
-  --color-surface-hover: #262242;
+  --color-surface-hover: #27272D;
   --color-white: var(--text-primary);
   --color-soft-white: var(--text-secondary);
-  --color-red: #EF4444;
+  --color-red: #E5484D;
   --color-dark-red: #DC2626;
   --color-muted-gray: var(--text-secondary);
   --color-border-gray: var(--hairline);
 
-  /* ─── Pokémon Accents (Solid, High-Contrast) ─────────────────────── */
+  /* ─── Pokémon Accents (Toned, High-Contrast) ──────────────────────── */
   --color-electric-yellow: #EAB308;
   --color-electric-gold: #CA8A04;
   --color-pokemon-blue: #3B82F6;
   --color-psychic-purple: #A855F7;
   --color-fire-orange: #F97316;
-  --color-grass-green: #22C55E;
+  --color-grass-green: #4CC38A;
 
   /* ─── Typography (Plus Jakarta Sans + Unbounded Home + JetBrains Mono) ─ */
   --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -42,49 +42,50 @@
   --font-serif: 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --font-retro: 'JetBrains Mono', monospace;
-  --text-shadow-heading: 0 2px 16px rgba(0, 0, 0, 0.65);
-  --text-shadow-subtle: 0 1px 6px rgba(0, 0, 0, 0.45);
+  --text-shadow-heading: 0 2px 12px rgba(0, 0, 0, 0.55);
+  --text-shadow-subtle: 0 1px 4px rgba(0, 0, 0, 0.4);
 
-  /* ─── Border Radius ──────────────────────────────────────────────── */
+  /* ─── Border Radius (Nested 4px Scale) ───────────────────────────── */
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --radius-full: 9999px;
 
-  /* ─── Shadows ────────────────────────────────────────────────────── */
-  --shadow-sm: 0 2px 10px rgba(5, 4, 12, 0.45);
-  --shadow-md: 0 8px 26px rgba(5, 4, 12, 0.55);
-  --shadow-lg: 0 18px 48px rgba(5, 4, 12, 0.65);
+  /* ─── Shadows (Neutral, Restrained) ──────────────────────────────── */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
 
-  /* ─── Transitions ────────────────────────────────────────────────── */
-  --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-normal: 300ms cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-slow: 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  /* ─── Transitions (Single Easing Curve) ──────────────────────────── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-normal: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 360ms cubic-bezier(0.22, 1, 0.36, 1);
 
   /* ─── Layout ─────────────────────────────────────────────────────── */
-  --bottom-nav-height: 64px;
+  --bottom-nav-height: 60px;
   --max-width: 1280px;
 }
 
-/* ─── Light Theme (Bright Editorial Ivory + Vibrant Pokémon Colors) ──── */
+/* ─── Light Theme (Warm Paper-Ivory Ramp) ────────────────────────────── */
 [data-theme="light"] {
-  --bg-canvas: #F6F4EF;
+  --bg-canvas: #F7F5F0;
   --bg-surface: #FFFFFF;
-  --bg-surface-elevated: #ECE8DF;
-  --bg-overlay: rgba(246, 244, 239, 0.86);
+  --bg-surface-elevated: #EFECE4;
+  --bg-overlay: rgba(247, 245, 240, 0.88);
   --bg-navbar: rgba(255, 255, 255, 0.92);
-  --text-primary: #141418;
-  --text-secondary: #4B4B57;
-  --text-muted: #71717F;
-  --hairline: rgba(20, 20, 24, 0.12);
-  --hairline-strong: rgba(20, 20, 24, 0.25);
+  --text-primary: #17171A;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --hairline: rgba(23, 23, 26, 0.09);
+  --hairline-strong: rgba(23, 23, 26, 0.18);
   --theme-accent: #DC2626;
-  --theme-accent-soft: rgba(220, 38, 38, 0.1);
-  --pill-solid-bg: #141418;
+  --theme-accent-soft: rgba(220, 38, 38, 0.08);
+  --pill-solid-bg: #17171A;
   --pill-solid-text: #FFFFFF;
 
-  --color-surface-hover: #E5E0D5;
+  --color-surface-hover: #E6E2D8;
   --color-red: #DC2626;
   --color-electric-yellow: #CA8A04;
   --color-pokemon-blue: #2563EB;

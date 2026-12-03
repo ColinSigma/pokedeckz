@@ -222,13 +222,13 @@ export default function Home() {
         <div className="studio-hero-scrim" />
         <div className="studio-hero-content">
           <div className="studio-eyebrow">
-            <span>TCGDEX ARCHIVE · 21,990+ CARDS</span>
+            <span>TCGdex Archive · 21,990+ cards</span>
           </div>
 
           <h1 className="studio-hero-title">
             Pokémon TCG Archive
             <br />
-            <span className="studio-hero-serif">&amp; Collection Ledger.</span>
+            <span className="studio-hero-serif">&amp; Collection Ledger</span>
           </h1>
 
           <p className="studio-hero-sub">
@@ -237,16 +237,16 @@ export default function Home() {
 
           <div className="studio-hero-actions">
             <Link to="/catalog" className="studio-pill-btn solid">
-              <span>EXPLORE CATALOG</span>
-              <ArrowRight size={14} />
+              <span>Explore catalog</span>
+              <ArrowRight size={16} strokeWidth={1.5} />
             </Link>
             {user ? (
               <Link to="/collection" className="studio-pill-btn ghost">
-                <span>OPEN BINDER</span>
+                <span>Open binder</span>
               </Link>
             ) : (
               <Link to="/register" className="studio-pill-btn ghost">
-                <span>CREATE BINDER</span>
+                <span>Create binder</span>
               </Link>
             )}
           </div>
@@ -255,17 +255,17 @@ export default function Home() {
 
       {/* ─── Static Editorial Era Index ─── */}
       <div className="studio-era-strip" aria-label="Card Eras">
-        <span>SCARLET &amp; VIOLET</span>
+        <span>Scarlet &amp; Violet</span>
         <span className="marquee-sep">/</span>
-        <span>SWORD &amp; SHIELD</span>
+        <span>Sword &amp; Shield</span>
         <span className="marquee-sep">/</span>
-        <span>SUN &amp; MOON</span>
+        <span>Sun &amp; Moon</span>
         <span className="marquee-sep">/</span>
-        <span>XY SERIES</span>
+        <span>XY Series</span>
         <span className="marquee-sep">/</span>
-        <span>BLACK &amp; WHITE</span>
+        <span>Black &amp; White</span>
         <span className="marquee-sep">/</span>
-        <span>BASE SET</span>
+        <span>Base Set</span>
       </div>
 
       {/* ─── Quick Search ─── */}
@@ -275,12 +275,12 @@ export default function Home() {
             value={searchQuery}
             onChange={(val) => setSearchQuery(val)}
             onSearch={handleSearch}
-            placeholder="Search any Pokémon card (e.g. Charizard, Pikachu, Mewtwo)..."
+            placeholder="Search cards"
           />
 
           <div className="quick-search-tags">
             <span className="quick-search-label">
-              <TrendingUp size={13} /> INDEX:
+              <TrendingUp size={16} strokeWidth={1.5} /> Popular
             </span>
             {QUICK_SEARCH_POKEMON.map((name) => (
               <button
@@ -301,7 +301,7 @@ export default function Home() {
         <div className="studio-section-split">
           <div className="studio-split-left">
             <span className="studio-mono-eyebrow">
-              {topSearched ? `01 / ${topSearched.toUpperCase()}` : '01 / SPOTLIGHT'}
+              {topSearched ? `01 / ${topSearched}` : '01 / Spotlight'}
             </span>
           </div>
           <div className="studio-split-right">
@@ -316,7 +316,7 @@ export default function Home() {
                   disabled={!canScrollLeft}
                   aria-label="Scroll left"
                 >
-                  <ChevronLeft size={18} />
+                  <ChevronLeft size={16} strokeWidth={1.5} />
                 </button>
                 <button
                   className={`carousel-nav-btn${!canScrollRight ? ' disabled' : ''}`}
@@ -324,13 +324,13 @@ export default function Home() {
                   disabled={!canScrollRight}
                   aria-label="Scroll right"
                 >
-                  <ChevronRight size={18} />
+                  <ChevronRight size={16} strokeWidth={1.5} />
                 </button>
                 <Link
                   to={topSearched ? `/catalog?search=${encodeURIComponent(topSearched)}` : '/catalog'}
                   className="studio-pill-btn outline small"
                 >
-                  <span>VIEW ALL</span>
+                  <span>View all</span>
                 </Link>
               </div>
             </div>
@@ -366,13 +366,13 @@ export default function Home() {
       <section className="featured-section studio-section">
         <div className="studio-section-split">
           <div className="studio-split-left">
-            <span className="studio-mono-eyebrow">02 / EXPANSIONS</span>
+            <span className="studio-mono-eyebrow">02 / Expansions</span>
           </div>
           <div className="studio-split-right">
             <div className="studio-split-title-row">
               <h2 className="studio-h2">Recent Expansions</h2>
               <Link to="/catalog" className="studio-pill-btn outline small">
-                <span>ALL SETS</span>
+                <span>All sets</span>
               </Link>
             </div>
           </div>
@@ -414,7 +414,7 @@ export default function Home() {
       <section className="featured-section studio-section">
         <div className="studio-section-split">
           <div className="studio-split-left">
-            <span className="studio-mono-eyebrow">03 / BINDER</span>
+            <span className="studio-mono-eyebrow">03 / Binder</span>
           </div>
           <div className="studio-split-right">
             <div className="studio-split-title-row">
@@ -423,7 +423,7 @@ export default function Home() {
               </h2>
               {user && (
                 <Link to="/collection" className="studio-pill-btn outline small">
-                  <span>OPEN BINDER</span>
+                  <span>Open binder</span>
                 </Link>
               )}
             </div>
@@ -442,10 +442,10 @@ export default function Home() {
             </div>
             <div className="studio-hero-actions">
               <Link to="/register" className="studio-pill-btn solid">
-                <span>REGISTER FREE</span>
+                <span>Register free</span>
               </Link>
               <Link to="/login" className="studio-pill-btn outline">
-                <span>SIGN IN</span>
+                <span>Sign in</span>
               </Link>
             </div>
           </div>
