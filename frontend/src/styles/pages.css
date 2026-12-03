@@ -2093,24 +2093,18 @@ body {
   }
 }
 
-/* Crisp Font Shadows so typography has depth and never looks plain */
-h1, h2, h3,
+/* Crisp Font Shadows ONLY on hero/page display titles over scenic backdrops */
 .studio-hero-title,
-.studio-h2,
 .page-title,
 .cd-title,
 .profile-name,
-.passport-name,
-.pokemon-card-name,
-.coll-item-name,
-.wish-item-name {
+.passport-name {
   text-shadow: var(--text-shadow-heading);
 }
 
 .studio-hero-sub,
 .page-subtitle,
-.studio-eyebrow,
-.studio-mono-eyebrow {
+.studio-eyebrow {
   text-shadow: var(--text-shadow-subtle);
 }
 
@@ -2574,46 +2568,29 @@ h1, h2, h3,
   border-color: var(--pill-solid-bg);
 }
 
-/* ─── Minimal Hairline Ticker ───────────────────────────────────────────── */
-.studio-marquee-strip {
+/* ─── Static Editorial Era Index ─────────────────────────────────────────── */
+.studio-era-strip {
   position: relative;
-  z-index: 1;
-  overflow: hidden;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 18px;
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
-  padding: 12px 0;
-  margin-bottom: 30px;
+  padding: 12px 16px;
+  margin-bottom: 26px;
   background-color: var(--bg-overlay);
-}
-
-.studio-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: studioMarquee 32s linear infinite;
-}
-.studio-marquee-strip:hover .studio-marquee-track {
-  animation-play-state: paused;
-}
-
-.studio-marquee-group {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding-right: 24px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-secondary);
-  white-space: nowrap;
 }
 .marquee-sep {
   color: var(--theme-accent);
-}
-
-@keyframes studioMarquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  opacity: 0.65;
 }
 
 /* ─── Asymmetric 2-Column Section Headers ───────────────────────────────── */
@@ -3509,4 +3486,65 @@ h1, h2, h3,
 }
 [data-theme="light"] .trainers-page .trainer-inspect-btn:hover {
   background: #1D4ED8 !important;
+}
+
+/* ─── Unslopped Editorial Dashboard & Quick Search Polish ──────────────── */
+.quick-search-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.quick-search-tag {
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  padding: 5px 12px;
+}
+.quick-search-tag:hover {
+  background: var(--bg-surface-elevated);
+  border-color: var(--theme-accent);
+  color: var(--theme-accent);
+}
+
+.stats-dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (min-width: 769px) {
+  .stats-dashboard {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+}
+.dashboard-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  padding: 20px;
+  gap: 6px;
+}
+.dashboard-card:hover {
+  border-color: var(--hairline-strong);
+}
+.dashboard-card .dashboard-value {
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+.dashboard-card .dashboard-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.dashboard-card.accent {
+  background: var(--bg-surface);
+  border-color: var(--theme-accent);
+}
+.dashboard-card.accent .dashboard-value {
+  color: var(--theme-accent);
 }

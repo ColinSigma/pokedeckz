@@ -15,6 +15,7 @@ import {
 import { getCards, getSets } from '../services/api';
 import { useAuth } from '../hooks/useAuth';
 import { useCollection } from '../hooks/useCollection';
+import { useWishlist } from '../hooks/useWishlist';
 import { recordSearch, getTopSearchedPokemon } from '../utils/searchTracker';
 import PokemonCard from '../components/PokemonCard';
 import LoadingSkeleton from '../components/LoadingSkeleton';
@@ -47,6 +48,7 @@ function getSetSeriesName(set) {
 
 function CollectionStats() {
   const { stats } = useCollection();
+  const { items: wishlistItems } = useWishlist();
   return (
     <div className="stats-dashboard">
       <div className="dashboard-card accent">
@@ -60,6 +62,10 @@ function CollectionStats() {
       <div className="dashboard-card">
         <div className="dashboard-value">{stats?.totalSets ?? 0}</div>
         <div className="dashboard-label">Sets Collected</div>
+      </div>
+      <div className="dashboard-card">
+        <div className="dashboard-value">{wishlistItems?.length ?? 0}</div>
+        <div className="dashboard-label">Wishlist</div>
       </div>
     </div>
   );
@@ -216,8 +222,7 @@ export default function Home() {
         <div className="studio-hero-scrim" />
         <div className="studio-hero-content">
           <div className="studio-eyebrow">
-            <span className="studio-dot" />
-            <span>OFFICIAL TCGDEX ARCHIVE</span>
+            <span>TCGDEX ARCHIVE · 21,990+ CARDS</span>
           </div>
 
           <h1 className="studio-hero-title">
@@ -227,43 +232,40 @@ export default function Home() {
           </h1>
 
           <p className="studio-hero-sub">
-            Browse 21,990+ official cards, record condition grades in your personal binder, and inspect cards in 360° 3D.
+            Browse official cards, log condition grades in your personal binder, and inspect artwork in 360°.
           </p>
 
           <div className="studio-hero-actions">
             <Link to="/catalog" className="studio-pill-btn solid">
               <span>EXPLORE CATALOG</span>
-              <span className="pill-dot" />
+              <ArrowRight size={14} />
             </Link>
             {user ? (
               <Link to="/collection" className="studio-pill-btn ghost">
                 <span>OPEN BINDER</span>
-                <span className="pill-dot" />
               </Link>
             ) : (
               <Link to="/register" className="studio-pill-btn ghost">
                 <span>CREATE BINDER</span>
-                <span className="pill-dot" />
               </Link>
             )}
           </div>
         </div>
       </section>
 
-      {/* ─── Minimal Hairline Ticker ─── */}
-      <div className="studio-marquee-strip" aria-hidden="true">
-        <div className="studio-marquee-track">
-          {[1, 2].map((loop) => (
-            <div key={loop} className="studio-marquee-group">
-              <span>SCARLET &amp; VIOLET</span><span className="marquee-sep">/</span>
-              <span>SWORD &amp; SHIELD</span><span className="marquee-sep">/</span>
-              <span>SUN &amp; MOON</span><span className="marquee-sep">/</span>
-              <span>XY SERIES</span><span className="marquee-sep">/</span>
-              <span>BLACK &amp; WHITE</span><span className="marquee-sep">/</span>
-              <span>BASE SET</span><span className="marquee-sep">/</span>
-            </div>
-          ))}
-        </div>
+      {/* ─── Static Editorial Era Index ─── */}
+      <div className="studio-era-strip" aria-label="Card Eras">
+        <span>SCARLET &amp; VIOLET</span>
+        <span className="marquee-sep">/</span>
+        <span>SWORD &amp; SHIELD</span>
+        <span className="marquee-sep">/</span>
+        <span>SUN &amp; MOON</span>
+        <span className="marquee-sep">/</span>
+        <span>XY SERIES</span>
+        <span className="marquee-sep">/</span>
+        <span>BLACK &amp; WHITE</span>
+        <span className="marquee-sep">/</span>
+        <span>BASE SET</span>
       </div>
 
       {/* ─── Quick Search ─── */}
@@ -329,7 +331,6 @@ export default function Home() {
                   className="studio-pill-btn outline small"
                 >
                   <span>VIEW ALL</span>
-                  <span className="pill-dot" />
                 </Link>
               </div>
             </div>
@@ -371,8 +372,7 @@ export default function Home() {
             <div className="studio-split-title-row">
               <h2 className="studio-h2">Recent Expansions</h2>
               <Link to="/catalog" className="studio-pill-btn outline small">
-                <span>ALL 150+ SETS</span>
-                <span className="pill-dot" />
+                <span>ALL SETS</span>
               </Link>
             </div>
           </div>
@@ -424,7 +424,6 @@ export default function Home() {
               {user && (
                 <Link to="/collection" className="studio-pill-btn outline small">
                   <span>OPEN BINDER</span>
-                  <span className="pill-dot" />
                 </Link>
               )}
             </div>
@@ -444,11 +443,9 @@ export default function Home() {
             <div className="studio-hero-actions">
               <Link to="/register" className="studio-pill-btn solid">
                 <span>REGISTER FREE</span>
-                <span className="pill-dot" />
               </Link>
               <Link to="/login" className="studio-pill-btn outline">
                 <span>SIGN IN</span>
-                <span className="pill-dot" />
               </Link>
             </div>
           </div>
